@@ -1,4 +1,3 @@
-<img width="1024" height="1536" alt="ChatGPT Image 12 Oca 2026 21_01_06" src="https://github.com/user-attachments/assets/a7d88461-1f09-4fe7-9875-53cba0ef4843" />
 
 # CORE – Crisis Operations Response Engine 🚨🤖
 
