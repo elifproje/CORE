@@ -9,17 +9,29 @@
 During critical emergencies (such as earthquakes, floods, or fires), emergency hotlines and digital channels are flooded with thousands of unstructured messages. Manual sorting leads to severe bottlenecks, causing life-threatening situations to be delayed by non-urgent logistical requests during the crucial **"Golden Hours."**
 
 ## 💡 How It Works (System Architecture)
-CORE combines workflow automation with semantic artificial intelligence to process, classify, and route incoming crisis reports in real time:
+In the CORE project, we implement our solution through five integrated technical layers to transform unstructured emergency reports into actionable field intelligence:
 
-1. **Data Ingestion (Webhooks):** Unstructured citizen messages are captured simultaneously through automated webhook triggers without system overload.
-2. **Semantic Urgency Classification (Google Gemini AI):** Unlike basic keyword filters, CORE uses Google Gemini AI to analyze the context of each message, categorizing reports into:
-   * **`VITAL`:** Life-threatening emergencies requiring immediate intervention.
-   * **`HELP`:** Logistical, equipment, or supply requests.
-3. **Structured Data Extraction:** The AI engine parses messy text into clean JSON data packets containing exact locations, coordinates, and contact details.
-4. **Intelligent Routing (n8n Switch Nodes):** 
-   * **`VITAL` alerts** are instantly pushed via the **Telegram Bot API** directly to field rescue teams for rapid dispatch.
-   * **`HELP` requests** are automatically logged into **Google Sheets** to maintain an organized, real-time inventory for coordinators.
+### 1. Autonomous Data Ingestion Layer (`Webhooking`)
+* **Mechanism:** Utilizes **n8n Webhook** technology as the primary gateway to the system.
+* **Function:** Captures raw, real-time data coming from web interfaces, mobile applications, or IoT devices via structured query parameters (e.g., `?message`, `?location`, and `?phone`) without manual intervention.
 
+### 2. Cognitive Analysis & Semantic Classification (`AI Engine`)
+* **Mechanism:** Integrates the **Google Gemini Pro (LLM) API** powered by custom **Prompt Engineering** techniques.
+* **Function:** Analyzes the semantic context of incoming unstructured text, extracts precise location details, and classifies urgency levels into two primary categories:
+  * **`VITAL`:** Life-threatening emergencies requiring immediate intervention.
+  * **`HELP`:** Non-critical logistical, supply, or infrastructure support requests.
+
+### 3. Dynamic Decision Routing (`Switch Logic`)
+* **Mechanism:** Processes the structured JSON output from the AI engine through an **n8n Switch Node**.
+* **Function:** Acts as a logical traffic controller—routing critical `VITAL` incidents (collapsed buildings, fires, medical emergencies) to the instant alert pipeline, while directing operational `HELP` data (power outages, supply requests) to the database pipeline.
+
+### 4. Instant Response & Notification Protocol (`Telegram Integration`)
+* **Mechanism:** Connects to the **Telegram Bot API**.
+* **Function:** Dispatches automated push notifications containing real-time coordinates, contact numbers, and AI-generated situation summaries directly to closed channels monitored by search-and-rescue teams—achieving significantly faster delivery than traditional SMS or email alerts.
+
+### 5. Digital Inventory & Archiving (`Google Sheets API`)
+* **Mechanism:** Executes real-time **`Append Row`** operations via the **Google Sheets API**.
+* **Function:** Logs logistical requests and technical fault reports (flooding, gas leaks, power outages) into a centralized, structured spreadsheet, providing coordinators with a filterable and analyzable crisis inventory.
 ---
 
 ## 🛠️ Tech Stack
